@@ -12,6 +12,14 @@
     <section class="px-4 md:px-6 py-8">
         <h1 class="mb-4 text-2xl font-bold text-gray-800">見たいリスト</h1>
 
+        {{-- want が2件以上のときだけ、並び替え画面への入口を出す --}}
+        @if ($ranks->count() >= 2)
+            <div class="mb-4 flex justify-end">
+                {{-- ランク順変更の画面（mypage.want.sort）へ --}}
+                <a href="{{ route('mypage.want.sort') }}" class="inline-flex items-center px-3 py-1 rounded-md text-sm bg-white text-gray-800 border border-gray-300">ランク順変更</a>
+            </div>
+        @endif
+
         <p class="mb-2 text-sm text-gray-600">契約中サービスで絞り込み</p>
         {{-- 契約が0件なら設定への案内を出し、あれば絞り込みボタンを並べる --}}
         @if ($services->isEmpty())
@@ -47,6 +55,9 @@
         @forelse ($lists as $list)
             @php($anime = $list->animeTitle)
             <div class="flex gap-4 py-4 border-b border-gray-200">
+                {{-- 順位は want 全体での位置（絞り込み中も全体の順位） --}}
+                <span class="w-5 shrink-0 self-center text-center text-sm font-bold text-gray-600">{{ $ranks[$list->id] }}</span>
+
                 {{-- ポスターはクリックでアニメ詳細画面（anime.show）へ遷移する --}}
                 <a href="{{ route('anime.show', $anime) }}" class="shrink-0">
                     {{-- ポスター画像が無い作品は「No Image」と表示する --}}

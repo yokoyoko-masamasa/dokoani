@@ -34,6 +34,10 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'verified'])->prefix('mypage')->group(function () {
     // 見たいリスト画面。自分のwantだけを優先度順に表示する
     Route::get('/want', [WantListController::class, 'index'])->name('mypage.want');
+    // ランク順変更の画面。絞り込みは見ず、自分の want を全件出す
+    Route::get('/want/sort', [WantListController::class, 'sort'])->name('mypage.want.sort');
+    // 並び順の保存。送られた順に自分の want の優先度を振り直す
+    Route::put('/want/order', [WantListController::class, 'reorder'])->name('mypage.want.order');
     // 視聴済みリスト画面。自分のwatchedだけを更新の新しい順に表示する
     Route::get('/watched', [WatchedListController::class, 'index'])->name('mypage.watched');
     // 契約状況画面。契約中サービスごとの料金と視聴可能本数を表示する
