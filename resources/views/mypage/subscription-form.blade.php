@@ -11,51 +11,60 @@
         {{-- 選択肢が無ければ、フォームの代わりに案内を出す --}}
         @if (! isset($userSubscription) && $services->isEmpty())
             <p class="text-gray-800">追加できるサービスがありません</p>
+        {{-- 追加でサービスが未選択なら、手順1の一覧を出す --}}
+        @elseif (! isset($userSubscription) && $selectedService === null)
+            <p class="text-base text-gray-800">追加するサービスを選んでください。</p>
+            {{-- 登録済みになって戻ったときなどのエラーを出す --}}
+            <x-input-error :messages="$errors->get('streaming_service_id')" class="mt-2" />
+
+            <ul class="mt-6 space-y-2">
+                @foreach ($services as $service)
+                    <li>
+                        {{-- サービスの ID を付けて、手順2へ進むリンク --}}
+                        <a href="{{ route('subscriptions.create', ['service' => $service->id]) }}" class="flex items-center w-full min-h-11 px-3 py-2 rounded-md text-sm bg-white text-gray-800 border border-gray-300">{{ $service->name }}</a>
+                    </li>
+                @endforeach
+            </ul>
         @else
+            <div class="mt-4 border border-gray-300 rounded-md px-3 py-3">
+                {{-- ラベルの部品を読み込む --}}
+                <x-input-label value="サービス" />
+                {{-- 変更なら契約の、追加なら選んだサービス名を出す --}}
+                <p class="mt-1 text-lg font-bold text-gray-800">{{ isset($userSubscription) ? $userSubscription->streamingService->name : $selectedService->name }}</p>
+                {{-- 追加の手順2だけ、手順1へ戻るリンクを出す --}}
+                @unless (isset($userSubscription))
+                    <a href="{{ route('subscriptions.create') }}" class="inline-flex items-center min-h-6 mt-1 text-sm text-primary-dark underline">サービスを選び直す</a>
+                @endunless
+            </div>
+
+            {{-- 変更なら注意の文、追加なら案内を出す --}}
             @isset($userSubscription)
-                <p class="text-base text-gray-800">月額料金だけ変更できます。サービスを変えるときは、削除して追加し直してください。</p>
+                <p class="mt-4 text-base text-gray-800">月額料金だけ変更できます。サービスを変えるときは、削除して追加し直してください。</p>
             @else
-                <p class="text-base text-gray-800">契約するサービスと月額料金を入力してください。</p>
+                <p class="mt-4 text-base text-gray-800">料金プランを選んでください。</p>
             @endisset
-            <p class="mt-2 text-base text-gray-800">月額料金は1円以上の整数で入力してください（0円・小数点は入力できません）</p>
+            <p class="mt-2 text-base text-gray-800">「その他」を選んだときだけ、金額欄の月額料金が使われます。金額は1円以上の整数で入力してください（0円・小数点は入力できません）。</p>
+            <p class="mt-2 text-base text-gray-800">年額プラン・アプリ内決済・セットプランの方は、月あたりの金額を「その他」に入力してください。</p>
+            {{-- 料金を調べた日を、日本語の日付の形にして出す --}}
+            <p class="mt-2 text-base text-gray-800">料金は調べた日（{{ \Illuminate\Support\Carbon::parse(config('subscription_plans.checked_at'))->format('Y年n月j日') }}）時点の目安で、実際の請求額と異なる場合があります。</p>
 
             {{-- 追加フォームはPOSTで送る。@csrf は不正な送信を防ぐ合言葉 --}}
             {{-- 送信先は、変更なら更新、追加なら保存のルートにする --}}
-            <form method="POST" action="{{ isset($userSubscription) ? route('subscriptions.update', $userSubscription) : route('subscriptions.store') }}" class="mt-6">
+            {{-- 検証はサーバーだけ。プラン選択時に金額欄で止めないため --}}
+            <form method="POST" action="{{ isset($userSubscription) ? route('subscriptions.update', $userSubscription) : route('subscriptions.store') }}" class="mt-6" novalidate>
                 @csrf
                 {{-- 変更のときは、PATCH として送る --}}
                 @isset($userSubscription)
                     @method('PATCH')
-                @endisset
-
-                {{-- 変更ならサービス名を文字で出し、追加なら選択肢を出す --}}
-                @isset($userSubscription)
-                    <div>
-                        {{-- ラベルの部品を読み込む --}}
-                        <x-input-label value="サービス" />
-                        <p class="mt-1 text-gray-800">{{ $userSubscription->streamingService->name }}</p>
-                    </div>
                 @else
-                    <div>
-                        {{-- ラベルとエラー表示の部品を読み込む --}}
-                        <x-input-label for="streaming_service_id" value="サービス" />
-                        <select id="streaming_service_id" name="streaming_service_id" class="block mt-1 w-full border-gray-300 focus:border-primary focus:ring-primary rounded-md shadow-sm">
-                            <option value="">選択してください</option>
-                            @foreach ($services as $service)
-                                {{-- 入力し直しのとき、前回の選択を残す --}}
-                                <option value="{{ $service->id }}" @selected(old('streaming_service_id') == $service->id)>{{ $service->name }}</option>
-                            @endforeach
-                        </select>
-                        <x-input-error :messages="$errors->get('streaming_service_id')" class="mt-2" />
-                    </div>
+                    {{-- 追加のときは、選んだサービスの ID を送る --}}
+                    <input type="hidden" name="streaming_service_id" value="{{ $selectedService->id }}">
                 @endisset
 
-                <div class="mt-4">
-                    {{-- ラベル・入力欄・エラー表示の部品を読み込む --}}
-                    <x-input-label for="price" value="月額料金（円）" />
-                    <x-text-input id="price" name="price" type="number" min="1" :value="old('price', isset($userSubscription) ? $userSubscription->price : null)" class="block mt-1 w-full" />
-                    <x-input-error :messages="$errors->get('price')" class="mt-2" />
-                </div>
+                {{-- 料金プランの部品。変更は今の料金を選択済みにする --}}
+                <x-plan-picker :plans="$plans" :selected="$selectedPlan ?? null" :custom-price="$customPrice ?? null" />
+                {{-- サービスのエラー（重複など）を出す --}}
+                <x-input-error :messages="$errors->get('streaming_service_id')" class="mt-2" />
 
                 <button type="submit" class="mt-6 block w-full min-h-11 px-3 py-2 rounded-md text-center text-sm bg-white text-gray-800 border border-gray-300">{{ isset($userSubscription) ? '変更する' : '追加する' }}</button>
             </form>
