@@ -16,6 +16,21 @@ class AnimeTitleController extends Controller
         'gray' => 'border-gray-500',
     ];
 
+    // 区分（URL の filter の値）→ ボタンの表示名。ボタンの並びもこの順
+    private const FILTER_LABELS = [
+        'subscription' => 'サブスクリプション',
+        'free' => '無料',
+        'rental' => 'レンタル',
+        'outside' => '契約外',
+    ];
+
+    // 区分 → 当てはまる配信形態。契約外は契約の有無で決める
+    private const FILTER_STATUSES = [
+        'subscription' => ['flatrate'],
+        'free' => ['free', 'ads'],
+        'rental' => ['rent', 'buy'],
+    ];
+
     public function show(Request $request, AnimeTitle $animeTitle): View
     {
         // 配信情報とサービス情報を先にまとめて取得する（N+1対策）
@@ -34,9 +49,12 @@ class AnimeTitleController extends Controller
                 // このサービスが持つ配信形態一覧（例: [flatrate, rent]）
                 $statuses = $rows->pluck('availability_status');
 
+                // 契約中のサービスか（F22 の「契約外」の判定にも使う）
+                $isSubscribed = in_array($service->id, $subscribed, true);
+
                 // 契約していなければ問答無用でグレー
                 // 契約していれば、flatrateがあれば緑、無ければrent/buyでオレンジ、それも無ければグレー
-                $color = ! in_array($service->id, $subscribed, true)
+                $color = ! $isSubscribed
                     ? 'gray'
                     : ($statuses->contains('flatrate')
                         ? 'green'
@@ -47,9 +65,32 @@ class AnimeTitleController extends Controller
                 return [
                     'service' => $service,
                     'border_class' => self::BORDER_CLASSES[$color],
+                    'subscribed' => $isSubscribed,
+                    'statuses' => $statuses->all(),
                 ];
             })
             ->values(); // グループ化で付いたキー(サービスID)を消し、0,1,2...の連番に戻す
+
+        // 未ログインでは「契約外」のボタンを出さない
+        $filterLabels = $request->user()
+            ? self::FILTER_LABELS
+            : array_diff_key(self::FILTER_LABELS, ['outside' => true]);
+
+        // 一覧に無い値・配列・未ログインの outside は「すべて」(null)
+        $filter = $request->query('filter');
+        if (! is_string($filter) || ! array_key_exists($filter, $filterLabels)) {
+            $filter = null;
+        }
+
+        // 色を決めた後のロゴを区分で絞る。色は変えない
+        $shownLogos = match ($filter) {
+            null => $logos,
+            'outside' => $logos->reject(fn ($logo) => $logo['subscribed'])->values(),
+            // そのサービスの配信形態のどれか1つでも区分に当てはまれば残す
+            default => $logos->filter(
+                fn ($logo) => array_intersect($logo['statuses'], self::FILTER_STATUSES[$filter]) !== []
+            )->values(),
+        };
 
         // この作品に対する自分のリスト状態（want/watched）。行なし・未ログインはnull
         $listStatus = $request->user()
@@ -61,6 +102,9 @@ class AnimeTitleController extends Controller
         return view('anime.show', [
             'animeTitle' => $animeTitle,
             'logos' => $logos,
+            'shownLogos' => $shownLogos,
+            'filter' => $filter,
+            'filterLabels' => $filterLabels,
             'listStatus' => $listStatus,
         ]);
     }

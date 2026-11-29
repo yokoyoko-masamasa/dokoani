@@ -86,25 +86,48 @@
         </div>
     </section>
 
-    <section class="px-4 md:px-6 pb-8">
+    <section id="services" class="px-4 md:px-6 pb-8">
         <x-section-heading>配信サービス</x-section-heading>
 
         {{-- 配信サービスが1件も無い場合はメッセージだけ表示する --}}
         @if ($logos->isEmpty())
             <p class="mt-2 text-sm text-gray-500">配信サービスなし</p>
         @else
-            <div class="mt-3 flex flex-wrap gap-4">
-                @foreach ($logos as $logo)
-                    {{-- 別タブで開く。target="_blank"には安全対策としてrel属性を必ず付ける --}}
-                    <a href="{{ $logo['service']->service_url }}" target="_blank" rel="noopener noreferrer">
-                        <img
-                            src="{{ $logo['service']->logo_image_url }}"
-                            alt="{{ $logo['service']->name }}"
-                            class="w-16 h-16 object-contain rounded border-4 {{ $logo['border_class'] }}"
-                        >
-                    </a>
+            @php
+                $chipBase = 'inline-flex items-center min-h-8 px-3 rounded-full text-sm hover:brightness-90 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2';
+                $chipOn = 'bg-primary-dark text-white border border-primary-dark';
+                $chipOff = 'bg-white text-gray-800 border border-gray-300';
+            @endphp
+            <div class="mt-3 flex flex-wrap gap-2">
+                {{-- 「すべて」は filter を外す。#services で配信サービスの位置へ戻る --}}
+                <a href="{{ route('anime.show', $animeTitle) }}#services" class="{{ $chipBase }} {{ $filter ? $chipOff : $chipOn }}">すべて</a>
+                @foreach ($filterLabels as $value => $label)
+                    {{-- 区分を1つ付けた詳細画面の URL へ（選べるのは1つだけ） --}}
+                    <a href="{{ route('anime.show', [$animeTitle, 'filter' => $value]) }}#services" class="{{ $chipBase }} {{ $filter === $value ? $chipOn : $chipOff }}">{{ $label }}</a>
                 @endforeach
             </div>
+
+            {{-- 絞った結果が0件なら、区分名を入れた文言を出す --}}
+            @if ($shownLogos->isEmpty())
+                <p class="mt-3 text-sm text-gray-800">『{{ $filterLabels[$filter] }}』で配信しているサービスはありません。</p>
+            @else
+                {{-- 無料を選んだときだけ、一部の話だけ無料の作品も含むと添える --}}
+                @if ($filter === 'free')
+                    <p class="mt-3 text-sm text-gray-800">※1話のみ・数話のみ無料の作品も含みます</p>
+                @endif
+                <div class="mt-3 flex flex-wrap gap-4">
+                    @foreach ($shownLogos as $logo)
+                        {{-- 別タブで開く。target="_blank"には安全対策としてrel属性を必ず付ける --}}
+                        <a href="{{ $logo['service']->service_url }}" target="_blank" rel="noopener noreferrer">
+                            <img
+                                src="{{ $logo['service']->logo_image_url }}"
+                                alt="{{ $logo['service']->name }}"
+                                class="w-16 h-16 object-contain rounded border-4 {{ $logo['border_class'] }}"
+                            >
+                        </a>
+                    @endforeach
+                </div>
+            @endif
         @endif
     </section>
 
