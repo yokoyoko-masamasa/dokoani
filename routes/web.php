@@ -15,14 +15,14 @@ use Illuminate\Support\Facades\Route;
 // トップ画面。人気アニメ6件と使い方を表示する
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-// 検索結果一覧。q が空ならトップへ戻し、あれば部分一致で20件ずつ表示する
+// 検索結果一覧。qが空ならトップへ戻し、あれば部分一致で20件ずつ表示する
 Route::get('/search', [SearchController::class, 'index'])->name('search.index');
 
 // 検索候補。JSONで最大5件返す。読み取りのみなのでCSRFトークン不要
-// 1分に60回まで。suggest を付けて他のルートと回数を分ける
+// 1分に60回まで。suggestを付けて他のルートと回数を分ける
 Route::get('/search/suggest', [SearchController::class, 'suggest'])->name('search.suggest')->middleware('throttle:60,1,suggest');
 
-// アニメ詳細画面（仮表示）
+// アニメ詳細画面
 Route::get('/anime/{animeTitle}', [AnimeTitleController::class, 'show'])->name('anime.show');
 
 Route::middleware('auth')->group(function () {
@@ -34,9 +34,9 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'verified'])->prefix('mypage')->group(function () {
     // 見たいリスト画面。自分のwantだけを優先度順に表示する
     Route::get('/want', [WantListController::class, 'index'])->name('mypage.want');
-    // ランク順変更の画面。絞り込みは見ず、自分の want を全件出す
+    // ランク順変更の画面。絞り込みは見ず、自分のwantを全件出す
     Route::get('/want/sort', [WantListController::class, 'sort'])->name('mypage.want.sort');
-    // 並び順の保存。送られた順に自分の want の優先度を振り直す
+    // 並び順の保存。送られた順に自分のwantの優先度を振り直す
     Route::put('/want/order', [WantListController::class, 'reorder'])->name('mypage.want.order');
     // 視聴済みリスト画面。自分のwatchedだけを更新の新しい順に表示する
     Route::get('/watched', [WatchedListController::class, 'index'])->name('mypage.watched');
