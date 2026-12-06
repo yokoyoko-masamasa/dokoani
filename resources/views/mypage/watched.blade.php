@@ -28,7 +28,7 @@
                     @endif
                 </a>
 
-                <div class="flex-1">
+                <div class="flex-1 text-pretty">
                     <a href="{{ route('anime.show', $anime) }}" class="text-sm font-bold text-gray-800">{{ $anime->title }}</a>
 
                     {{-- 配信ロゴ共通コンポーネントを読み込む --}}

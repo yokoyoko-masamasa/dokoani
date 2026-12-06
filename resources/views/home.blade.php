@@ -1,6 +1,7 @@
 <x-app-layout>
     <section class="px-4 md:px-6 py-8">
-        <h1 class="text-2xl font-bold text-gray-800">そのアニメ、契約中のサブスクで見られる？</h1>
+        {{-- 改行は <wbr> の3か所だけ。break-keep で語の途中の改行を止める --}}
+        <h1 class="text-2xl font-bold text-gray-800 break-keep">そのアニメ、<wbr>契約中の<wbr>サブスクで<wbr>見られる？</h1>
 
         <p class="mt-2 max-w-2xl text-base text-gray-800">検索すると、配信中のサービスがわかります。契約中のサブスクを登録すると、見たいリストのうち見られる本数もわかります。</p>
 
@@ -36,7 +37,7 @@
                 @else
                     <div class="w-full aspect-[2/3] rounded-md bg-gray-200"></div>
                 @endif
-                <p class="mt-2 text-sm text-gray-800">{{ $title->title }}</p>
+                <p class="mt-2 text-sm text-gray-800 text-pretty">{{ $title->title }}</p>
             </div>
 
             @if ($loop->last)

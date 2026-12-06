@@ -7,7 +7,7 @@
     </div>
 
     <section class="px-4 md:px-6 pb-8">
-        <h1 class="text-xl font-bold text-gray-800">{{ $animeTitle->title }}</h1>
+        <h1 class="text-xl font-bold text-gray-800 text-pretty">{{ $animeTitle->title }}</h1>
 
         {{-- メール認証済みのログインユーザーだけにボタンを出す --}}
         @auth
@@ -144,7 +144,7 @@
         {{-- 日時は UTC で保存。表示のときだけ日本時間の日付に変える --}}
         {{-- 列は NULL 不可だが、値が無いときは段落ごと出さない --}}
         @if ($animeTitle->last_synced_at)
-            <p class="mt-6 text-sm text-gray-600">最終更新日：{{ \Illuminate\Support\Carbon::parse($animeTitle->last_synced_at)->timezone('Asia/Tokyo')->format('Y/m/d') }}（配信情報の同期には最大1週間程度の遅延があります）</p>
+            <p class="mt-6 text-sm text-gray-600">最終更新日：{{ \Illuminate\Support\Carbon::parse($animeTitle->last_synced_at)->timezone('Asia/Tokyo')->format('Y/m/d') }}（配信情報の同期には<span class="whitespace-nowrap">最大1週間程度</span>の遅延があります）</p>
         @endif
     </section>
 </x-app-layout>

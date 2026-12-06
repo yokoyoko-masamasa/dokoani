@@ -26,7 +26,7 @@
                     @else
                         <div class="w-full aspect-[2/3] rounded-md bg-gray-200"></div>
                     @endif
-                    <p class="mt-2 text-sm text-gray-800">{{ $anime->title }}</p>
+                    <p class="mt-2 text-sm text-gray-800 text-pretty">{{ $anime->title }}</p>
                 </a>
 
                 {{-- 配信ロゴ共通コンポーネントを読み込む --}}

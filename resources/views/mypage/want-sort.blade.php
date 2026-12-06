@@ -36,7 +36,7 @@
                             </div>
                         @endif
 
-                        <span class="flex-1 text-sm font-bold text-gray-800">{{ $anime->title }}</span>
+                        <span class="flex-1 text-sm font-bold text-gray-800 text-pretty">{{ $anime->title }}</span>
 
                         {{-- 行の並び順のまま作品IDを送る --}}
                         <input type="hidden" name="order[]" value="{{ $list->anime_title_id }}">
