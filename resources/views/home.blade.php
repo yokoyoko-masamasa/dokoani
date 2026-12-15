@@ -1,13 +1,13 @@
 <x-app-layout>
-    <section class="px-4 md:px-6 py-8">
+    <section class="px-4 md:px-6 py-8 text-center">
         {{-- 改行は <wbr> の3か所だけ。break-keep で語の途中の改行を止める --}}
         <h1 class="text-2xl font-bold text-gray-800 break-keep">そのアニメ、<wbr>契約中の<wbr>サブスクで<wbr>見られる？</h1>
 
-        <p class="mt-2 max-w-2xl text-base text-gray-800">検索すると、配信中のサービスがわかります。契約中のサブスクを登録すると、見たいリストのうち見られる本数もわかります。</p>
+        <p class="mt-2 mx-auto max-w-2xl text-base text-gray-800">検索すると、配信中のサービスがわかります。契約中のサブスクを登録すると、見たいリストのうち見られる本数もわかります。</p>
 
         {{-- 未ログインのときだけ、会員登録とログインのボタンを出す --}}
         @guest
-            <div class="mt-6 flex gap-2">
+            <div class="mt-6 flex justify-center gap-2">
                 {{-- 会員登録画面へ移る。主要ボタンなので塗りにする --}}
                 <a href="{{ route('register') }}" class="flex items-center justify-center min-h-11 px-4 py-2 rounded-md text-sm bg-primary-dark text-white border border-primary-dark">会員登録</a>
                 {{-- ログイン画面へ移る。副ボタンなので枠線にする --}}
