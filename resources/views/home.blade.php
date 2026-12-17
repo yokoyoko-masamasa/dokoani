@@ -44,7 +44,7 @@
                 </div>
             @endif
         @empty
-            <p class="text-gray-600">表示できる作品がありません</p>
+            <p class="text-center text-gray-600">表示できる作品がありません</p>
         @endforelse
     </section>
 

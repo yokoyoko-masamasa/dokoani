@@ -37,8 +37,8 @@
                 </div>
             @endif
         @empty
-            <p class="text-gray-800">情報がありません</p>
-            <p class="mt-2 text-sm text-gray-600">条件に一致する作品が見つかりませんでした。別のキーワードでお試しください。</p>
+            <p class="text-center text-gray-800">情報がありません</p>
+            <p class="mt-2 text-center text-sm text-gray-600">条件に一致する作品が見つかりませんでした。別のキーワードでお試しください。</p>
         @endforelse
 
         {{-- ページ送りのリンク。検索語は withQueryString で引き継ぐ --}}

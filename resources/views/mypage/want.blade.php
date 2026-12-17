@@ -97,9 +97,9 @@
         @empty
             {{-- 絞り込み中なら条件に合う作品が無い旨、そうでなければ0件の文言 --}}
             @if ($selectedIds)
-                <p class="text-gray-800">選んだサービスで見放題の作品がありません</p>
+                <p class="text-center text-gray-800">選んだサービスで見放題の作品がありません</p>
             @else
-                <p class="text-gray-800">見たいリストに作品がありません</p>
+                <p class="text-center text-gray-800">見たいリストに作品がありません</p>
             @endif
         @endforelse
     </section>

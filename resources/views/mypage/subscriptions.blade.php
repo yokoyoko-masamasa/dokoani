@@ -28,7 +28,7 @@
                 <p class="shrink-0 text-sm text-gray-800">視聴可能 {{ $row->watchable_count }}本</p>
             </div>
         @empty
-            <p class="text-gray-800">契約中のサービスがありません</p>
+            <p class="text-center text-gray-800">契約中のサービスがありません</p>
         @endforelse
         
         {{-- 契約中のどれでも見放題でない、見たい作品の本数 --}}

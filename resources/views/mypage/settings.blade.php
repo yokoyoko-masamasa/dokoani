@@ -33,7 +33,7 @@
                 </div>
             </div>
         @empty
-            <p class="text-gray-800">契約中のサービスがありません</p>
+            <p class="text-center text-gray-800">契約中のサービスがありません</p>
         @endforelse
 
         {{-- サービス追加画面へのリンク --}}

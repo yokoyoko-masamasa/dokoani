@@ -53,7 +53,7 @@
                 </div>
             </div>
         @empty
-            <p class="text-gray-800">視聴済みの作品がありません</p>
+            <p class="text-center text-gray-800">視聴済みの作品がありません</p>
         @endforelse
     </section>
 </x-app-layout>

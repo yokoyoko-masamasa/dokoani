@@ -10,7 +10,7 @@
 
         {{-- 選択肢が無ければ、フォームの代わりに案内を出す --}}
         @if (! isset($userSubscription) && $services->isEmpty())
-            <p class="text-gray-800">追加できるサービスがありません</p>
+            <p class="text-center text-gray-800">追加できるサービスがありません</p>
         {{-- 追加でサービスが未選択なら、手順1の一覧を出す --}}
         @elseif (! isset($userSubscription) && $selectedService === null)
             <p class="text-base text-gray-800">追加するサービスを選んでください。</p>

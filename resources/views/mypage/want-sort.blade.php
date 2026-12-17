@@ -55,7 +55,7 @@
                         </div>
                     </li>
                 @empty
-                    <li class="text-gray-800">見たいリストに作品がありません</li>
+                    <li class="text-center text-gray-800">見たいリストに作品がありません</li>
                 @endforelse
             </ol>
 
