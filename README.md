@@ -49,7 +49,7 @@
     <th>検索結果</th>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="docs/images/01-top.png" width="250" alt="スマホ幅のトップ画面。キャッチコピー「そのアニメ、契約中のサブスクで見られる？」と検索バーの下に、人気のアニメのポスターが2列で並んでいる"></td>
+    <td width="50%" valign="top" align="center"><img src="docs/images/01-top.png" width="250" alt="スマホ幅のトップ画面。中央揃えのキャッチコピー「そのアニメ、契約中のサブスクで見られる？」と説明文、検索バーの下に、人気のアニメのポスターが2列で並んでいる"></td>
     <td width="50%" valign="top" align="center"><img src="docs/images/02-search.png" width="250" alt="スマホ幅の「ガンダム」の検索結果画面（13件）。作品のポスター・作品名・配信サービスのロゴが2列で並んでいる"></td>
   </tr>
   <tr>
@@ -70,8 +70,8 @@
     <th>作品詳細（レンタルで絞り込み）</th>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="docs/images/03-detail.png" width="250" alt="スマホ幅の「オーバーロード」の作品詳細画面。「見たい」「視聴済み」のボタンとポスターの下に、配信状況の絞り込みボタン（すべて・サブスクリプション・無料・レンタル・契約外）と配信サービスのロゴ6つが並ぶ。NetflixとU-NEXTは緑、Amazon Prime Videoはオレンジ、Disney+・Hulu・FODはグレーの枠"></td>
-    <td width="50%" valign="top" align="center"><img src="docs/images/06-detail-rental.png" width="250" alt="スマホ幅の「オーバーロード」の作品詳細画面で「レンタル」を選んだところ。絞り込みボタンの「レンタル」が選ばれ、Amazon Prime Videoのロゴ1つがオレンジの枠で出ている。その下に「あらすじ」がある"></td>
+    <td width="50%" valign="top" align="center"><img src="docs/images/03-detail.png" width="250" alt="スマホ幅の「オーバーロード」の作品詳細画面。灰色の帯の中央にポスターがあり、その下に作品名、「見たい」「視聴済み」のボタン、配信状況の絞り込みボタン（すべて・サブスクリプション・無料・レンタル・契約外。「すべて」が選択中）、配信サービスのロゴ6つが並ぶ。NetflixとU-NEXTは緑、Amazon Prime Videoはオレンジ、Disney+・Hulu・FODはグレーの枠"></td>
+    <td width="50%" valign="top" align="center"><img src="docs/images/06-detail-rental.png" width="250" alt="スマホ幅の「オーバーロード」の作品詳細画面で「レンタル」を選んだところ。灰色の帯の中央にポスターがあり、その下に作品名、「見たい」「視聴済み」のボタン、配信状況の絞り込みボタンが並ぶ。「レンタル」が選ばれ、Amazon Prime Videoのロゴ1つがオレンジの枠で出ている。その下に「あらすじ」がある"></td>
   </tr>
   <tr>
     <td valign="top">自分の契約で見放題か（緑）、レンタルが必要か（オレンジ）が一目でわかります。</td>
