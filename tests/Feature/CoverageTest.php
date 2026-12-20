@@ -116,4 +116,30 @@ class CoverageTest extends TestCase
         // 契約0件なら、見たいの全件が見られない作品になる
         $this->assertSame(2, $response->viewData('unwatchableCount'));
     }
+
+    public function test_each_subscribed_service_links_to_filtered_want_list(): void
+    {
+        $user = User::factory()->create();
+        [$withTitles, $withoutTitles, $unsubscribed] = StreamingService::factory()->count(3)->create();
+
+        // 2社だけ契約し、残りの1社は契約しない
+        UserSubscription::factory()->for($user)->for($withTitles)->create();
+        UserSubscription::factory()->for($user)->for($withoutTitles)->create();
+
+        // 見放題の作品は1社目だけに用意する（2社目は視聴可能0本）
+        $anime = AnimeTitle::factory()->create();
+        UserAnimeList::factory()->for($user)->for($anime)->create();
+        AnimeAvailability::factory()->for($anime)->for($withTitles)->create([
+            'availability_status' => 'flatrate',
+        ]);
+
+        $response = $this->actingAs($user)->get(route('mypage.subscriptions'));
+
+        // 0本の行も含め、契約中だけに絞り込み用のリンクが出る
+        $link = fn ($service) => 'href="'.route('mypage.want', ['services' => [$service->id]]).'"';
+        $response->assertOk();
+        $response->assertSee($link($withTitles), false);
+        $response->assertSee($link($withoutTitles), false);
+        $response->assertDontSee($link($unsubscribed), false);
+    }
 }
