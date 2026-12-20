@@ -4,6 +4,8 @@
 
 [![CI](https://github.com/yokoyoko-masamasa/dokoani/actions/workflows/ci.yml/badge.svg)](https://github.com/yokoyoko-masamasa/dokoani/actions/workflows/ci.yml)
 
+**公開版**: <https://dokoani.fly.dev>（[公開版で使える範囲と注意](#公開版について)）
+
 <img src="docs/images/05-search-pc.png" width="800" alt="PC幅（1280px）の「ガンダム」の検索結果画面（13件）。作品のポスター・作品名・配信サービスのロゴが5列で並んでいる">
 
 ## 目次
@@ -38,6 +40,14 @@
 - 会員登録しなくても、検索と作品の詳細は見られます。
 - 対応している配信サービスは、Netflix・Amazon Prime Video・U-NEXT・Disney+・Hulu・FODの6つです。
 - 作品と配信の情報は、TMDBから日本のアニメ（テレビ作品）を人気順に取り込んでいます。画面を作るときは取り込み済みの情報だけを使い、ポスターとロゴの画像はブラウザがTMDBの画像サーバーから読み込みます。
+
+### 公開版について
+
+<https://dokoani.fly.dev> で公開しています。
+
+- **使える範囲**: 検索と作品の詳細は、会員登録なしで使えます。公開版はメールを送らないため、会員登録の確認メールが届かず、マイページの機能（見たいリスト・サブスクの登録など）は使えません。
+- **最初の表示**: しばらくアクセスが無いと、サーバーが止まります。最初の表示でエラー（502）が出たら、再読み込みしてください。
+- **作品データ**: 手動で取り込んだ約200作品です。取り込みと配信情報の更新を行うコマンドは用意していますが、公開版では定期実行の仕組みを動かしていないため、自動では更新されません。配信情報は取り込んだ日のままです。作品の詳細画面にある「最大1週間程度の遅延があります」という表示は、公開版には当てはまりません。
 
 ## 主な機能
 
@@ -161,8 +171,8 @@
 
 | 分類 | 技術 | バージョン |
 |---|---|---|
-| 言語 | PHP | 8.5.12 |
-| フレームワーク | Laravel | 13.42.0 |
+| 言語 | PHP | 8.5 |
+| フレームワーク | Laravel | 13.48.0 |
 | 認証 | Laravel Breeze（Blade） | 2.4.2 |
 | 画面 | Blade（サーバー描画） | Laravelに同梱 |
 | 画面 | Tailwind CSS | 3.4.19 |
@@ -170,12 +180,12 @@
 | 画面 | Vite | 8.3.5 |
 | 画面 | Noto Sans JP（@fontsource/noto-sans-jp） | 5.3.1 |
 | 画面 | Heroicons（blade-heroicons） | 2.7.0 |
-| DB | PostgreSQL | 18.6 |
+| DB | PostgreSQL | 18 |
 | 外部API | TMDB API | v3 |
 | 開発環境 | Laravel Sail（Docker） | 1.67.0 |
 | 開発環境 | Mailpit | — |
 | テスト | PHPUnit | 12.5.35 |
-| テスト | Laravel Pint | 1.32.1 |
+| テスト | Laravel Pint | 1.33.0 |
 | CI | GitHub Actions | — |
 
 作品と配信の情報はTMDBとJustWatchから取得しています。
