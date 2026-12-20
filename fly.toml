@@ -1,0 +1,44 @@
+# fly.toml app configuration file generated for dokoani on 2026-12-20T12:21:11+09:00
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'dokoani'
+primary_region = 'sin'
+console_command = 'php /var/www/html/artisan tinker'
+
+[build]
+  [build.args]
+    NODE_VERSION = '22'
+    PHP_VERSION = '8.5'
+
+[env]
+  APP_ENV = 'production'
+  APP_DEBUG = 'false'
+  LOG_CHANNEL = 'stderr'
+  LOG_LEVEL = 'info'
+  LOG_STDERR_FORMATTER = 'Monolog\Formatter\JsonFormatter'
+  SESSION_DRIVER = 'cookie'
+  SESSION_SECURE_COOKIE = 'true'
+  APP_URL = 'https://dokoani.fly.dev'
+  APP_NAME = 'ドコアニ'
+  APP_LOCALE = 'ja'
+  APP_FALLBACK_LOCALE = 'ja'
+  TMDB_BASE_URL = 'https://api.themoviedb.org/3'
+  TMDB_IMAGE_BASE_URL = 'https://image.tmdb.org/t/p'
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ['app']
+
+[[vm]]
+  memory = '1gb'
+  cpu_kind = 'shared'
+  cpus = 1
+
+[deploy]
+  release_command = 'php /var/www/html/artisan migrate --force'
