@@ -146,7 +146,7 @@
 ### 配信情報が古いまま・空のままにならない
 
 - **課題**: 配信状況は変わります。取り直しの途中で通信に失敗すると、作品の配信情報が消えたままになるおそれがあります。
-- **対策**: 毎週月曜 3:00（日本時間）に全作品を取り直します。作品ごとに「消して入れ直す」を1つのトランザクションにまとめ、失敗した作品は何も変えずに、次回に先に取り直します。
+- **対策**: 毎週月曜 3:00（日本時間）に全作品を取り直します。作品ごとに「消して入れ直す」を1つのトランザクションにまとめ、失敗した作品は何も変えずに、次回に先に取り直します。公開版では、この定期実行を動かしていません（[公開版について](#公開版について)）。
 - **結果**: 失敗しても前回の配信情報が残ります。詳細画面の最終更新日で、いつの情報かがわかります。（[要件定義書「外部API連携」](docs/requirements.md#外部api連携)）
 
 ### 契約中でも追加料金がかかる作品を見落とさない
@@ -182,6 +182,8 @@
 | 画面 | Heroicons（blade-heroicons） | 2.7.0 |
 | DB | PostgreSQL | 18 |
 | 外部API | TMDB API | v3 |
+| 公開環境 | Fly.io（アプリ） | — |
+| 公開環境 | Neon（PostgreSQL） | 18 |
 | 開発環境 | Laravel Sail（Docker） | 1.67.0 |
 | 開発環境 | Mailpit | — |
 | テスト | PHPUnit | 12.5.35 |
@@ -193,6 +195,43 @@
 This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 ## 構成図
+
+### 公開版
+
+```mermaid
+flowchart TB
+    browser["ブラウザ"]
+    dev["開発者のPC"]
+
+    subgraph tmdbgroup["TMDB（外部サービス）"]
+        tmdbimg["TMDB画像サーバー<br>（image.tmdb.org）"]
+        tmdb["TMDB API"]
+    end
+
+    subgraph fly["Fly.io"]
+        proxy["入口の中継サーバー<br>HTTPSを受け持つ"]
+        app["Laravel 13<br>PHP 8.5<br>画面・認証<br>作品の取り込み<br>（シンガポール）"]
+    end
+
+    subgraph neon["Neon"]
+        db[("PostgreSQL 18<br>（シンガポール）")]
+    end
+
+    browser -- "https://dokoani.fly.dev" --> proxy
+    proxy -- "http" --> app
+    app -- "読み書き" --> db
+    browser -- "ポスター・ロゴの画像" --> tmdbimg
+    dev -- "取り込みを手動で実行" --> app
+    app -- "作品と配信情報の取得" --> tmdb
+```
+
+公開版は、次のように動かしています。
+
+- アプリとデータベースは、通信が遅れないよう同じ地域（シンガポール）に置いています。
+- アクセスが無いとサーバーが止まる構成のため、定期実行は動かさず、作品データは手動で取り込んでいます。
+- メールは送りません。
+
+### 開発環境
 
 ```mermaid
 flowchart TB
@@ -218,6 +257,8 @@ flowchart TB
     app -- "読み書き" --> db
     app -- "確認メール・再設定メール" --> mailpit
 ```
+
+定期実行は、`./vendor/bin/sail artisan schedule:work` を動かしている間だけ働きます。
 
 ## ER図
 
