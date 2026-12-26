@@ -21,69 +21,67 @@
         <div class="md:flex-1 min-w-0">
             <h1 class="text-xl font-bold text-gray-800 text-pretty">{{ $animeTitle->title }}</h1>
 
-            {{-- メール認証済みのログインユーザーだけにボタンを出す --}}
+            {{-- ログイン中のユーザーだけにボタンを出す --}}
             @auth
-                @if (auth()->user()->hasVerifiedEmail())
-                    @php
-                        // 追加済みなら濃い青、未追加なら白（枠線は同じ太さでそろえる）
-                        $wantClass = $listStatus === \App\Enums\ListStatus::Want
-                            ? 'bg-primary-dark text-white border border-primary-dark'
-                            : 'bg-white text-gray-800 border border-gray-300';
-                        $watchedClass = $listStatus === \App\Enums\ListStatus::Watched
-                            ? 'bg-primary-dark text-white border border-primary-dark'
-                            : 'bg-white text-gray-800 border border-gray-300';
-                    @endphp
+                @php
+                    // 追加済みなら濃い青、未追加なら白（枠線は同じ太さでそろえる）
+                    $wantClass = $listStatus === \App\Enums\ListStatus::Want
+                        ? 'bg-primary-dark text-white border border-primary-dark'
+                        : 'bg-white text-gray-800 border border-gray-300';
+                    $watchedClass = $listStatus === \App\Enums\ListStatus::Watched
+                        ? 'bg-primary-dark text-white border border-primary-dark'
+                        : 'bg-white text-gray-800 border border-gray-300';
+                @endphp
 
-                    <div class="mt-4 flex gap-2">
-                        {{-- 見たい: 追加済みなら削除(DELETE)、それ以外は want で更新(PUT) --}}
-                        @if ($listStatus === \App\Enums\ListStatus::Want)
-                            <form method="POST" action="{{ route('list.destroy', $animeTitle) }}">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-md text-sm {{ $wantClass }}">
-                                    {{-- しおりのアイコン --}}
-                                    <x-heroicon-o-bookmark class="w-5 h-5 shrink-0" aria-hidden="true" />
-                                    見たい
-                                </button>
-                            </form>
-                        @else
-                            <form method="POST" action="{{ route('list.update', $animeTitle) }}">
-                                @csrf
-                                @method('PUT')
-                                <input type="hidden" name="status" value="want">
-                                <button type="submit" class="inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-md text-sm {{ $wantClass }}">
-                                    {{-- しおりのアイコン --}}
-                                    <x-heroicon-o-bookmark class="w-5 h-5 shrink-0" aria-hidden="true" />
-                                    見たい
-                                </button>
-                            </form>
-                        @endif
+                <div class="mt-4 flex gap-2">
+                    {{-- 見たい: 追加済みなら削除(DELETE)、それ以外は want で更新(PUT) --}}
+                    @if ($listStatus === \App\Enums\ListStatus::Want)
+                        <form method="POST" action="{{ route('list.destroy', $animeTitle) }}">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-md text-sm {{ $wantClass }}">
+                                {{-- しおりのアイコン --}}
+                                <x-heroicon-o-bookmark class="w-5 h-5 shrink-0" aria-hidden="true" />
+                                見たい
+                            </button>
+                        </form>
+                    @else
+                        <form method="POST" action="{{ route('list.update', $animeTitle) }}">
+                            @csrf
+                            @method('PUT')
+                            <input type="hidden" name="status" value="want">
+                            <button type="submit" class="inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-md text-sm {{ $wantClass }}">
+                                {{-- しおりのアイコン --}}
+                                <x-heroicon-o-bookmark class="w-5 h-5 shrink-0" aria-hidden="true" />
+                                見たい
+                            </button>
+                        </form>
+                    @endif
 
-                        {{-- 視聴済み: 追加済みなら削除(DELETE)、それ以外は watched で更新(PUT) --}}
-                        @if ($listStatus === \App\Enums\ListStatus::Watched)
-                            <form method="POST" action="{{ route('list.destroy', $animeTitle) }}">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-md text-sm {{ $watchedClass }}">
-                                    {{-- チェック丸のアイコン --}}
-                                    <x-heroicon-o-check-circle class="w-5 h-5 shrink-0" aria-hidden="true" />
-                                    視聴済み
-                                </button>
-                            </form>
-                        @else
-                            <form method="POST" action="{{ route('list.update', $animeTitle) }}">
-                                @csrf
-                                @method('PUT')
-                                <input type="hidden" name="status" value="watched">
-                                <button type="submit" class="inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-md text-sm {{ $watchedClass }}">
-                                    {{-- チェック丸のアイコン --}}
-                                    <x-heroicon-o-check-circle class="w-5 h-5 shrink-0" aria-hidden="true" />
-                                    視聴済み
-                                </button>
-                            </form>
-                        @endif
-                    </div>
-                @endif
+                    {{-- 視聴済み: 追加済みなら削除(DELETE)、それ以外は watched で更新(PUT) --}}
+                    @if ($listStatus === \App\Enums\ListStatus::Watched)
+                        <form method="POST" action="{{ route('list.destroy', $animeTitle) }}">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-md text-sm {{ $watchedClass }}">
+                                {{-- チェック丸のアイコン --}}
+                                <x-heroicon-o-check-circle class="w-5 h-5 shrink-0" aria-hidden="true" />
+                                視聴済み
+                            </button>
+                        </form>
+                    @else
+                        <form method="POST" action="{{ route('list.update', $animeTitle) }}">
+                            @csrf
+                            @method('PUT')
+                            <input type="hidden" name="status" value="watched">
+                            <button type="submit" class="inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-md text-sm {{ $watchedClass }}">
+                                {{-- チェック丸のアイコン --}}
+                                <x-heroicon-o-check-circle class="w-5 h-5 shrink-0" aria-hidden="true" />
+                                視聴済み
+                            </button>
+                        </form>
+                    @endif
+                </div>
             @endauth
 
             <section id="services" class="mt-6">

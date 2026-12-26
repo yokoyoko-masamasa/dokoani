@@ -30,8 +30,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-// メール未認証のユーザーはverifiedで弾く
-Route::middleware(['auth', 'verified'])->prefix('mypage')->group(function () {
+// マイページはログイン中の人だけが使える。未ログインならログイン画面へ
+Route::middleware('auth')->prefix('mypage')->group(function () {
     // 見たいリスト画面。自分のwantだけを優先度順に表示する
     Route::get('/want', [WantListController::class, 'index'])->name('mypage.want');
     // ランク順変更の画面。絞り込みは見ず、自分のwantを全件出す
