@@ -9,8 +9,8 @@ class HomeController extends Controller
 {
     public function index(): View
     {
-        // 自DBの人気度が高い順に6件だけ取る（TMDBには問い合わせない）
-        $popularTitles = AnimeTitle::orderByDesc('popularity')->limit(6)->get();
+        // 自DBの人気度が高い順に12件だけ取る（TMDBには問い合わせない）
+        $popularTitles = AnimeTitle::orderByDesc('popularity')->limit(12)->get();
 
         return view('home', ['popularTitles' => $popularTitles]);
     }

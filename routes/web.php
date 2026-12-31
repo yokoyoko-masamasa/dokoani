@@ -12,7 +12,7 @@ use App\Http\Controllers\UserAnimeListController;
 use App\Http\Controllers\UserSubscriptionController;
 use Illuminate\Support\Facades\Route;
 
-// トップ画面。人気アニメ6件と使い方を表示する
+// トップ画面。人気アニメ12件と使い方を表示する
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // 検索結果一覧。qが空ならトップへ戻し、あれば部分一致で20件ずつ表示する
