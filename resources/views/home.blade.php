@@ -31,13 +31,16 @@
             @endif
 
             <div>
-                {{-- ポスター画像が無い作品は、灰色の枠で代用する --}}
-                @if ($title->poster_image_url)
-                    <img src="{{ $title->poster_image_url }}" alt="{{ $title->title }}" class="w-full aspect-[2/3] object-cover rounded-md bg-gray-200">
-                @else
-                    <div class="w-full aspect-[2/3] rounded-md bg-gray-200"></div>
-                @endif
-                <p class="mt-2 text-sm text-gray-800 text-pretty">{{ $title->title }}</p>
+                {{-- クリックでアニメ詳細画面（anime.show）へ遷移する --}}
+                <a href="{{ route('anime.show', ['animeTitle' => $title]) }}" class="block">
+                    {{-- ポスター画像が無い作品は、灰色の枠で代用する --}}
+                    @if ($title->poster_image_url)
+                        <img src="{{ $title->poster_image_url }}" alt="{{ $title->title }}" class="w-full aspect-[2/3] object-cover rounded-md bg-gray-200">
+                    @else
+                        <div class="w-full aspect-[2/3] rounded-md bg-gray-200"></div>
+                    @endif
+                    <p class="mt-2 text-sm text-gray-800 text-pretty">{{ $title->title }}</p>
+                </a>
             </div>
 
             @if ($loop->last)
